@@ -16,9 +16,9 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-// Persistence (in-memory for now; swap for a real DB in production)
+// Persistence (SQLite)
 builder.Services.AddDbContext<MealsharpDbContext>(options =>
-    options.UseInMemoryDatabase("Mealsharp"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 
 // ASP.NET Core Identity (user accounts)
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
@@ -76,5 +76,12 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Create/apply the SQLite schema on startup
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<MealsharpDbContext>();
+    db.Database.Migrate();
+}
 
 app.Run();
