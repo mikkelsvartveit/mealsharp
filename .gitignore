@@ -1,0 +1,91 @@
+##################
+# .NET (server/) #
+##################
+backend/**/bin/
+backend/**/obj/
+backend/**/out/
+backend/**/publish/
+
+# VS/Rider/VS Code user-specific files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# EF Core
+**/Migrations/*.Designer.cs.bak
+
+###################
+# Node (client/)  #
+###################
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/build/
+frontend/.vite/
+frontend/coverage/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite/TS
+client/*.local
+client/.eslintcache
+
+###################
+# Environment     #
+###################
+*.env
+*.env.local
+*.env.*.local
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+###################
+# Docker          #
+###################
+docker-compose.override.yml
+
+###################
+# OS / Editor     #
+###################
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# JetBrains Rider
+.idea/
+
+# VS Code (root-level, if used across the monorepo)
+/.vscode/
+!/.vscode/extensions.json
+
