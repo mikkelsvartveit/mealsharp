@@ -16,9 +16,9 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-// Persistence (SQLite)
+// Persistence (PostgreSQL)
 builder.Services.AddDbContext<MealsharpDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
 // ASP.NET Core Identity (user accounts)
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
@@ -77,7 +77,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Create/apply the SQLite schema on startup
+// Create/apply the PostgreSQL schema on startup
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<MealsharpDbContext>();
