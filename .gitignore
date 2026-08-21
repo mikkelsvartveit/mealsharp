@@ -40,6 +40,11 @@ artifacts/
 # EF Core
 **/Migrations/*.Designer.cs.bak
 
+# SQLite databases (runtime artifacts)
+backend/**/*.db
+backend/**/*.db-wal
+backend/**/*.db-shm
+
 ###################
 # Node (client/)  #
 ###################
